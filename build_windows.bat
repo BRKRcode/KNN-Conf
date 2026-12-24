@@ -7,10 +7,15 @@ if errorlevel 1 (
     exit /b 1
 )
 
+python -m pip install pyinstaller brukeropus
+if errorlevel 1 (
+    echo ERROR: Could not install PyInstaller and brukeropus.
+    exit /b 1
+)
+
 python -c "import PyInstaller, brukeropus" >nul 2>nul
 if errorlevel 1 (
-    echo ERROR: This build needs PyInstaller and brukeropus installed for Python.
-    echo Install them with: python -m pip install pyinstaller brukeropus
+    echo ERROR: PyInstaller or brukeropus could not be imported after installation.
     exit /b 1
 )
 

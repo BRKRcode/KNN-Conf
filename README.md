@@ -37,19 +37,13 @@ python KNNconf.py
 ## Build a standalone Windows app
 
 Build the executable on Windows (PyInstaller does not cross-build a Windows
-`.exe` from Linux or macOS). Install the build-time packages in the Python
-environment you want to use for building:
-
-```bat
-python -m pip install pyinstaller brukeropus
-```
-
-Then double-click `build_windows.bat` or run it from Command Prompt. The
-standalone executable will be created as `KNNconf.exe` on the current
-Windows user's Desktop (including a redirected Desktop folder when Windows
-reports one). The computer running that executable does not need Python,
-PyInstaller, or `brukeropus`. The app still reads the user's selected
-CSV/OPUS files and does not bundle the repository's example spectra.
+`.exe` from Linux or macOS). Double-click `build_windows.bat` or run it from
+Command Prompt. The script installs PyInstaller and `brukeropus`, then builds
+the app. The standalone executable will be created as `KNNconf.exe` on the current
+Windows user's Desktop (including a redirected Desktop folder when Windows reports
+one). The computer running that executable does not need Python, PyInstaller, or
+`brukeropus`. The app still reads the user's selected CSV/OPUS files and does
+not bundle the repository's example spectra.
 
 ## Command-line CSV tool
 
