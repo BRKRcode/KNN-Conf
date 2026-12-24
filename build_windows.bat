@@ -14,6 +14,17 @@ if errorlevel 1 (
     exit /b 1
 )
 
+set "DESKTOP="
+for /f "usebackq delims=" %%D in (`powershell -NoProfile -Command "[Environment]::GetFolderPath('Desktop')"`) do set "DESKTOP=%%D"
+if not defined DESKTOP (
+    echo ERROR: Could not determine the current user's Desktop folder.
+    exit /b 1
+)
+if not exist "%DESKTOP%\" (
+    echo ERROR: Desktop folder does not exist: "%DESKTOP%"
+    exit /b 1
+)
+
 python -m PyInstaller ^
     --noconfirm ^
     --clean ^
@@ -21,7 +32,7 @@ python -m PyInstaller ^
     --windowed ^
     --name KNNconf ^
     --collect-all brukeropus ^
-    --distpath dist ^
+    --distpath "%DESKTOP%" ^
     --workpath build ^
     --specpath build ^
     KNNconf.py
@@ -32,5 +43,5 @@ if errorlevel 1 (
 )
 
 echo.
-echo Build complete: "%~dp0dist\KNNconf.exe"
+echo Build complete: "%DESKTOP%\KNNconf.exe"
 endlocal

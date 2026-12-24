@@ -45,10 +45,11 @@ python -m pip install pyinstaller brukeropus
 ```
 
 Then double-click `build_windows.bat` or run it from Command Prompt. The
-standalone executable will be created at `dist\KNNconf.exe`. The computer
-running that executable does not need Python, PyInstaller, or `brukeropus`.
-The app still reads the user's selected CSV/OPUS files and does not bundle
-the repository's example spectra.
+standalone executable will be created as `KNNconf.exe` on the current
+Windows user's Desktop (including a redirected Desktop folder when Windows
+reports one). The computer running that executable does not need Python,
+PyInstaller, or `brukeropus`. The app still reads the user's selected
+CSV/OPUS files and does not bundle the repository's example spectra.
 
 ## Command-line CSV tool
 
